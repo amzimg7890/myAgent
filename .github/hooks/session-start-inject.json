@@ -1,0 +1,12 @@
+{
+  "name": "session-start-inject",
+  "description": "Inject harness state summary at session start — provides the agent with current project profile, recent evolution highlights, and active patterns without requiring explicit reading.",
+  "events": ["SessionStart"],
+  "hooks": [
+    {
+      "type": "command",
+      "command": "node .github/hooks/scripts/session-context.js",
+      "timeout": 10
+    }
+  ]
+}

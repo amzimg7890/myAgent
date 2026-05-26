@@ -1,0 +1,12 @@
+{
+  "name": "pre-tool-use-safety",
+  "description": "Intercept dangerous commands before they reach the terminal. Blocks destructive operations and warns on risky patterns.",
+  "events": ["PreToolUse"],
+  "hooks": [
+    {
+      "type": "command",
+      "command": "node .github/hooks/scripts/safety-check.js",
+      "timeout": 5
+    }
+  ]
+}
