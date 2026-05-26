@@ -1,0 +1,23 @@
+{
+  "name": "harness-orchestrator",
+  "version": "0.1.0",
+  "description": "Run the repository Harness workflow inside Codex.",
+  "author": {
+    "name": "Harness Engineering"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Harness Orchestrator",
+    "shortDescription": "Planner, coder, reviewer, Git, and memory workflow for Codex.",
+    "longDescription": "Harness Orchestrator packages the repository's AGENTS.md-driven workflow as a Codex plugin. It routes requests through planner, coder, reviewer, Git workflow, and harness evolution playbooks while loading project rules and memories on demand.",
+    "developerName": "Harness Engineering",
+    "category": "Productivity",
+    "capabilities": ["Write", "Review", "Automation"],
+    "defaultPrompt": [
+      "Use Harness to plan this spec.",
+      "Run the coder workflow for this task.",
+      "Review this diff with Harness rules."
+    ],
+    "brandColor": "#2563EB"
+  }
+}
