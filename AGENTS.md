@@ -5,14 +5,15 @@
 ## Harness 概览
 
 ```
-SPEC ──► @planner ──► tasks ──► @coder ──► changes
-                                     │
-                                     ▼
-                        @reviewer ◄── diff
-                            │
-                            ▼
-                        @github ──► PR
-                            
+IDEA ──► @planner(requirements-to-spec) ──► SPEC
+SPEC ──► @planner(spec-to-tasks) ──► tasks ──► @coder ──► changes
+                                                        │
+                                                        ▼
+                                           @reviewer ◄── diff
+                                               │
+                                               ▼
+                                           @github ──► PR
+
 ALL SESSIONS ──► harness-evolve skill ──► 更新记忆 / 进化规则
 ```
 
@@ -20,7 +21,7 @@ ALL SESSIONS ──► harness-evolve skill ──► 更新记忆 / 进化规�
 
 | Agent | 文件 | 触发条件 | 角色 |
 |---|---|---|---|
-| `@planner` | `.github/agents/planner.agent.md` | spec→task 分解、需求分析 | 规划者 |
+| `@planner` | `.github/agents/planner.agent.md` | 原始需求→spec 草案、spec→task 分解 | 规划者 |
 | `@coder` | `.github/agents/coder.agent.md` | 代码执行、bug 修复、功能实现 | 执行者 |
 | `@reviewer` | `.github/agents/reviewer.agent.md` | 代码审查、安全审计、质量评估 | 审查者 |
 | `@github` | `.github/agents/github.agent.md` | 分支管理、PR 创建、changelog | Git 操作者 |
@@ -29,6 +30,7 @@ ALL SESSIONS ──► harness-evolve skill ──► 更新记忆 / 进化规�
 
 | Skill | 文件 | 触发条件 | 功能 |
 |---|---|---|---|
+| `requirements-to-spec` | `.github/skills/requirements-to-spec/SKILL.md` | 原始需求、产品想法、模糊功能描述需要生成 spec | 粗需求 → Draft spec |
 | `spec-to-tasks` | `.github/skills/spec-to-tasks/SKILL.md` | 有 spec 文件需要分解为任务 | Spec → 有序任务列表 |
 | `git-workflow` | `.github/skills/git-workflow/SKILL.md` | 需要创建 PR、管理分支 | GitHub CLI 工作流 |
 | `harness-evolve` | `.github/skills/harness-evolve/SKILL.md` | 定期维护、会话后总结 | 记忆进化 + 规则自优化 |

@@ -10,17 +10,20 @@ description: "Harness 系统规则 — 始终加载，定义 agent 协作协议�
 ### 管道顺序
 
 ```
-@planner → @coder → @reviewer → @github
+@planner(requirements-to-spec) → @planner(spec-to-tasks) → @coder → @reviewer → @github
 ```
 
-- **@planner** 的输出是 @coder 的输入（任务 spec）
+- **@planner(requirements-to-spec)** 的输出是用户确认用的 Draft spec
+- **@planner(spec-to-tasks)** 的输出是 @coder 的输入（任务 spec）
 - **@coder** 的输出是 @reviewer 的输入（working tree diff）
 - **@reviewer** 的输出是人类决策（合入 / 返修）
 - **@github** 仅在人类确认后调用（PR 创建）
 
 ### 交接规范
 
-1. **planner→coder**: planner 产出的任务必须包含 `#file` 引用和验证命令。格式：
+1. **planner(spec)→planner(tasks)**: 原始需求必须先产出 `Status: Draft` 的 spec，用户确认后才能进入任务分解。
+
+2. **planner→coder**: planner 产出的任务必须包含 `#file` 引用和验证命令。格式：
    ```
    ## 任务 N: <标题>
    **文件**: `src/path/file.ts`
@@ -28,9 +31,9 @@ description: "Harness 系统规则 — 始终加载，定义 agent 协作协议�
    **描述**: <具体要做什么>
    ```
 
-2. **coder→reviewer**: coder 完成后，reviewer 自动审查 `git diff`。用户无需手动传文件。
+3. **coder→reviewer**: coder 完成后，reviewer 自动审查 `git diff`。用户无需手动传文件。
 
-3. **reviewer→github**: reviewer 报告中的 `Safe to merge?: yes` 是 @github 的前置条件。若为 `no` 或 `with fixes`，@github 应拒绝创建 PR。
+4. **reviewer→github**: reviewer 报告中的 `Safe to merge?: yes` 是 @github 的前置条件。若为 `no` 或 `with fixes`，@github 应拒绝创建 PR。
 
 ### 冲突解决
 
@@ -82,7 +85,7 @@ description: "Harness 系统规则 — 始终加载，定义 agent 协作协议�
 
 - 终端命令默认 allowlist（见 `coder.agent.md`）
 - PR 目标分支默认 `main`/`master`（可在 `git.md` 规则中覆盖）
-- 单次会话最大 agent 调用链深度：4（planner→coder→reviewer→github）
+- 单次会话最大 agent 角色调用链深度：4（planner→coder→reviewer→github；planner 内部可先 requirements-to-spec 再 spec-to-tasks）
 
 ## 项目自动检测
 

@@ -1,5 +1,5 @@
 ---
-description: "Use when: converting a design spec into an ordered task list, breaking down requirements for @coder, creating implementation plans from spec documents, decomposing #file specs into verifiable task units"
+description: "Use when: converting an existing confirmed design spec into an ordered task list for @coder, creating implementation plans from spec documents, decomposing #file specs into verifiable task units"
 user-invocable: true
 argument-hint: "Spec file, e.g. '分解 #file:specs/login.yaml 为 @coder 任务'"
 ---
@@ -8,17 +8,21 @@ argument-hint: "Spec file, e.g. '分解 #file:specs/login.yaml 为 @coder 任务
 
 ## 功能
 
-读取设计 spec（自然语言 + 结构化格式），分解为 @coder 可执行的、可验证的、有序的任务列表。
+读取已经确认的设计 spec（自然语言 + 结构化格式），分解为 @coder 可执行的、可验证的、有序的任务列表。
+
+本 skill 不负责把粗需求补写成 spec。遇到原始需求、模糊功能想法、`Draft` 未确认 spec 或阻塞性 open questions 时，先交给 `requirements-to-spec` 或要求用户确认。
 
 ## 工作流
 
 ### Step 1: 读取 Spec
 
-读取用户指定的 spec 文件（`#file` 引用）。理解：
+读取用户指定并已确认的 spec 文件（`#file` 引用）。理解：
 - 目标是什么
 - 涉及哪些实体/组件/端点
 - 数据流和依赖关系
 - 非功能性需求（性能、安全）
+
+如果输入不是明确 spec，或者只是原始需求描述，不要继续拆任务。
 
 ### Step 2: 实体映射
 
@@ -108,6 +112,8 @@ erDiagram
 
 - 使用 `read` 工具读取 spec 文件和项目结构
 - 使用 `search` 工具查找已有代码模式和约定
+- 只消费已确认 spec；不要从粗需求中自行补写需求并继续拆任务
+- spec 标记为 `Draft` 时，必须先获得用户确认
 - 不要猜测项目结构 — 从 `project-profile.md` 和实际文件树获取
 - 每个任务标签驱动 `.copilot/rules/` 的规则加载
 - 如果 spec 的某个部分无法分解为独立任务（耦合太紧），合并为一个大任务并标注 `⚠️ 大任务`
