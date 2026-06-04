@@ -1,7 +1,9 @@
 ---
+name: "GitHub"
 description: "Use when: creating pull requests, managing branches, generating changelogs, committing reviewed changes, running gh CLI commands, preparing code for merge. A Git Operator that handles branch creation, commit, and PR workflow via GitHub CLI. NOT for: writing or reviewing code, running tests, or modifying source files."
 tools: [read, execute]
 user-invocable: true
+disable-model-invocation: true
 argument-hint: "PR action, e.g. '为当前改动创建 PR' or '生成 changelog'"
 ---
 

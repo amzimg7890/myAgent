@@ -6,25 +6,28 @@
 
 ```
 IDEA ──► @planner(requirements-to-spec) ──► SPEC
-SPEC ──► @planner(spec-to-tasks) ──► tasks ──► @coder ──► changes
-                                                        │
-                                                        ▼
-                                           @reviewer ◄── diff
-                                               │
-                                               ▼
-                                           @github ──► PR
+SPEC ──► @planner(spec-to-tasks) ──► tasks
+                                       │
+                                       ▼ handoff: → @coder
+                                   @coder ──► changes
+                                       │
+                                       ▼ handoff: → @reviewer
+                                   @reviewer ◄── diff
+                                      │
+                                      ├── ✅ approved: handoff → @github ──► PR
+                                      └── ❌ issues:  handoff → @coder  ──► 修复
 
 ALL SESSIONS ──► harness-evolve skill ──► 更新记忆 / 进化规则
 ```
 
 ## Agent 清单
 
-| Agent | 文件 | 触发条件 | 角色 |
-|---|---|---|---|
-| `@planner` | `.github/agents/planner.agent.md` | 原始需求→spec 草案、spec→task 分解 | 规划者 |
-| `@coder` | `.github/agents/coder.agent.md` | 代码执行、bug 修复、功能实现 | 执行者 |
-| `@reviewer` | `.github/agents/reviewer.agent.md` | 代码审查、安全审计、质量评估 | 审查者 |
-| `@github` | `.github/agents/github.agent.md` | 分支管理、PR 创建、changelog | Git 操作者 |
+| Agent | 文件 | 触发条件 | 角色 | Handoff | 模型自动调用 |
+|---|---|---|---|---|---|
+| `@planner` | `.github/agents/planner.agent.md` | 原始需求→spec 草案、spec→task 分解 | 规划者 | → @coder | ❌ 仅手动 |
+| `@coder` | `.github/agents/coder.agent.md` | 代码执行、bug 修复、功能实现 | 执行者 | → @reviewer | ✅ |
+| `@reviewer` | `.github/agents/reviewer.agent.md` | 代码审查、安全审计、质量评估 | 审查者 | → @github / @coder | ❌ 仅手动 |
+| `@github` | `.github/agents/github.agent.md` | 分支管理、PR 创建、changelog | Git 操作者 | — (终点) | ❌ 仅手动 |
 
 ## Skill 清单
 
